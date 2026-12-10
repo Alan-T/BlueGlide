@@ -1,70 +1,79 @@
-# BlueGlide 1.3
+# BlueGlide
 
-BlueGlide 是一款适用于 Windows x64 的鼠标指针工具，支持预览、切换深浅色主题和恢复系统指针。每套主题包含 17 种指针。浅色主题采用冰白色主体和深蓝色描边，两套主题的轮廓、点击位置和动画节奏相同。
+BlueGlide 是一款适用于 **Windows x64** 的鼠标指针工具。你可以在窗口里试用深浅两套指针，选好后一次切换全部 17 种标准指针。关闭程序后，所选方案仍然生效。
 
-## 放置源码
+![BlueGlide 指针对照图。上排为深色，下排为浅色，最右侧是「后台运行」和「忙碌」动画。](docs/cursors.webp)
 
-把压缩包直接解压到 `D:\github`，项目根目录应为 `D:\github\BlueGlide`。如果已经解压到别处，可双击项目内的 `Copy-to-D.cmd`。脚本只会复制文件，保留原位置的源码。目标项目目录已存在时会停止，请手动合并。脚本不会编译或运行程序，也不会提交 Git。
+上排为深色主题，下排为浅色主题。两套指针互换了深蓝和冰白的填充色与描边色，形状、点击位置和动画节奏保持一致。每套都包含 **15 种静态指针和 2 种动态指针**。
 
-## Windows 本地编译
+## 在 Windows 上运行
 
-使用 Visual Studio 2022 的「使用 C++ 的桌面开发」工作负载和 Windows SDK。打开 **x64 Native Tools Command Prompt for VS 2022**，运行以下命令。
+已有 `BlueGlide.exe` 的话，双击即可运行。全部 34 个指针文件都已内置，无需另外复制资源目录。
+
+从 GitHub 下载的源码需要先编译。安装 Visual Studio 2022，勾选「使用 C++ 的桌面开发」和 Windows SDK，然后打开 **x64 Native Tools Command Prompt for VS 2022**。
 
 ```bat
-cd /d D:\github\BlueGlide
+git clone https://github.com/Alan-T/BlueGlide.git
+cd BlueGlide
 windows\build.cmd
+build\BlueGlide.exe
 ```
 
-编译成功后，打开 `build\BlueGlide.exe`。程序已内置全部 34 个指针文件，可单独运行。Windows 本地编译无需安装 Python。
+也可以[下载源码压缩包](https://github.com/Alan-T/BlueGlide/archive/refs/heads/main.zip)，解压后进入包含 `README.md` 的目录，执行最后两行命令。Windows 本地编译无需安装 Python。
 
-## 使用
+## 试用和切换
 
-- 在右上角点击「浅色」或「深色」，或用键盘左右方向键切换。悬停于图标上可以试用对应指针。预览时不会更改系统。
-- 点击「应用方案」将当前用户的指针切换为所选主题。重开工具时会根据当前「正常选择」指针的文件路径识别已应用的主题。
-- 点击「恢复系统指针」将全部 17 种指针切换到 Windows 自带的默认方案（Windows Aero）。即使之前用的是第三方指针，或从未应用过 BlueGlide，也能直接恢复 Windows 默认样式。已安装的方案和文件会保留，方便以后切换。
-- 只管理 Windows 标准指针。Word 等应用自带的专用指针不会被此工具直接替换。无需后台服务。
+1. 点击右上角的「深色」或「浅色」，也可以按 `←` 选择深色、按 `→` 选择浅色。
+2. 把鼠标移到任一图标上，试用对应的指针。预览期间不会修改系统设置。
+3. 点击「应用方案」，为当前 Windows 用户启用所选主题。应用成功后即可关闭窗口。
 
-## 源码结构
+用键盘操作时，按 `Tab` 在按钮间切换，按 `Enter` 确认，按 `Esc` 关闭窗口。
 
-| 路径 | 用途 |
+> [!IMPORTANT]
+> **「恢复系统指针」会切换到 Windows 自带的默认方案（Windows Aero）。** 即使没有备份也能使用。若你之前使用第三方方案，想换回它，请在 Windows 的「鼠标属性」→「指针」中选择已保存的方案。
+
+## 常见问题
+
+**为什么有些应用里的指针没有变化？**
+
+BlueGlide 只更改 Windows 标准指针。应用自行绘制的指针仍由该应用控制。如果 BlueGlide 提示「设置已保存，重新登录后生效」，请先保存工作，再注销并重新登录 Windows。
+
+**恢复系统指针后，还能再用 BlueGlide 吗？**
+
+可以。恢复时会保留已安装的指针文件和方案。你可以重新打开 BlueGlide 应用主题，也可以在「鼠标属性」中选择已安装的方案。
+
+<details>
+<summary>查看方案名称、文件位置和备份行为</summary>
+
+| 主题 | Windows 方案名称 | 指针文件目录 |
+| --- | --- | --- |
+| 深色 | `BlueGlide` | `%LOCALAPPDATA%\CodexBlue\Size80` |
+| 浅色 | `BlueGlide 浅色` | `%LOCALAPPDATA%\CodexBlue\Size80Light` |
+
+为兼容旧版，BlueGlide 沿用原来的存储路径。如果同名方案指向其他文件，程序会给新方案追加编号，保留已有方案。
+
+首次应用主题时，程序将当前指针设置备份到 `HKCU\Software\CodexBlue\Size80` 的 `PreviousCursors`。切换主题会保留这份备份。恢复 Windows 默认指针时，程序不会读取或删除它。
+
+恢复前，程序会检查 Windows 默认指针文件是否齐全。文件缺失时会保留当前方案，写入失败时会尝试回退到操作前的状态。
+
+</details>
+
+## 开发与测试
+
+| 要做的事 | 相关文件 |
 | --- | --- |
-| `app/ui.c` | 原生 Win32 窗口、主题选择、图标预览、悬停和键盘操作 |
-| `app/install.c` | 备份、写入、恢复及出错回退 |
-| `Cursors/`、`Light/` | 深色及浅色指针，资源编号分别为 101–117、118–134 |
-| `windows/` | Windows 原生编译脚本、资源表、清单与图标 |
-| `artwork/` | 两套配色、矢量轮廓和 CUR、ANI 生成程序，Original.cur 为工具图标原型 |
-| `package.py`、`mkresource.py` | Linux 交叉编译及 Windows 资源打包 |
-| `verify_pe.py`、`check_assets.py` | 检查交叉编译的程序、内置资源、动画、蒙版和点击位置 |
-| `uitest/` | 界面和安装过程的模拟测试 |
+| 修改界面、预览和键盘操作 | [app/ui.c](app/ui.c) |
+| 调整方案安装、备份和恢复逻辑 | [app/install.c](app/install.c) |
+| 查看指针资源 | [深色](Cursors/) · [浅色](Light/) |
+| 修改 Windows 构建脚本和资源表 | [windows/build.cmd](windows/build.cmd) · [windows/BlueGlide.rc](windows/BlueGlide.rc) |
+| 调整指针外观 | [artwork/art.py](artwork/art.py) · [artwork/arrow_art.py](artwork/arrow_art.py) |
 
-## 兼容和备份
+以下命令均从项目根目录开始执行。
 
-BlueGlide 沿用旧版指针的存放路径和备份位置，升级后仍可识别当前主题并恢复系统指针。应用新方案时，程序会保留已有的同名方案，必要时在新名称后添加编号。
+<details>
+<summary>运行界面和安装模拟测试（Linux）</summary>
 
-- 深色方案 `BlueGlide` 使用 `%LOCALAPPDATA%\CodexBlue\Size80`。
-- 浅色方案 `BlueGlide 浅色` 使用 `%LOCALAPPDATA%\CodexBlue\Size80Light`。
-- 程序只修改当前用户的指针设置。首次应用 BlueGlide 主题时，会将原设置备份到 `HKCU\Software\CodexBlue\Size80` 的 `PreviousCursors`。恢复 Windows 默认指针时不会读取或删除这份备份。
-- 恢复前会检查 Windows 自带的指针文件。如果文件缺失，程序会保留当前方案。如果写入设置失败，程序会尝试回退到操作前的状态。
-
-## Linux 交叉编译和验证
-
-在 Linux x86-64 上交叉编译时，使用 GCC 14、GNU binutils 2.44（ld 支持 i386pep）、Python 3.12、NumPy 2.3.5 和 Pillow 13.0.0。在项目根目录运行以下命令，生成并验证 `BlueGlide.exe`。
-
-```sh
-python3 package.py
-python3 verify_pe.py
-```
-
-如需调整图形，可修改 `artwork/art.py` 与 `artwork/arrow_art.py`。重新渲染指针还需要系统库 librsvg-2 和 GdkPixbuf。以下命令分别重新生成深色与浅色文件，会覆盖对应资源目录内的同名文件。完成后再编译。
-
-```sh
-python3 artwork/export.py
-python3 artwork/export.py --light
-```
-
-每套包含 15 个静态 CUR 文件和 2 个动态 ANI 文件。每帧支持 32、40、48、56、64、72、80、96 和 128 像素九档尺寸。动画每秒 30 帧。若改变文件结构、尺寸列表或帧数，请同步调整 `app/ui.c` 的资源读取逻辑及测试。
-
-在 Linux 上执行模拟测试的示例命令如下。测试使用模拟的 Windows 接口，不修改本机鼠标设置。
+测试使用模拟的 Windows 接口，覆盖三种显示缩放比例、悬停动画、键盘操作、恢复默认指针和写入失败回退，不会改动本机的鼠标设置。
 
 ```sh
 mkdir -p build
@@ -76,3 +85,34 @@ gcc -fshort-wchar -O2 verify_install.c -o ../build/verify_install
 ../build/mock 192 64 1 1
 ../build/verify_install
 ```
+
+</details>
+
+<details>
+<summary>交叉编译并验证 Windows 程序（Linux x86-64）</summary>
+
+参考环境为 GCC 14、GNU binutils 2.44（`ld` 支持 `i386pep`）、Python 3.12、NumPy 2.3.5 和 Pillow 13.0.0。
+
+```sh
+python3 package.py
+python3 verify_pe.py
+```
+
+交叉编译会在项目根目录生成 `BlueGlide.exe`。[验证脚本](verify_pe.py)会读取这次编译的中间文件，检查可执行文件、内置资源以及两套指针的形状和点击位置。
+
+</details>
+
+<details>
+<summary>重新生成指针资源（Linux）</summary>
+
+除 Python、NumPy 和 Pillow 外，渲染还需要 librsvg-2 和 GdkPixbuf。以下命令会分别覆盖 `Cursors/` 和 `Light/` 下的同名文件。更新后需要重新编译程序。
+
+```sh
+python3 artwork/export.py
+python3 artwork/export.py --light
+python3 -c "from check_assets import ROOT, validate; validate(); validate(ROOT / 'Light')"
+```
+
+每个静态指针和每帧动画都包含 32、40、48、56、64、72、80、96、128 像素九档尺寸。「后台运行」和「忙碌」每秒播放 30 帧，一秒循环一次。改变尺寸列表、帧数或文件结构时，请同步更新 [资源读取逻辑](app/ui.c) 和 [模拟测试](uitest/)。
+
+</details>
