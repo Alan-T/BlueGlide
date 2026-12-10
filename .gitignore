@@ -1,0 +1,9 @@
+/build/
+/BlueGlide.exe
+/app/*.syso
+/resource-check/
+__pycache__/
+*.pyc
+.vs/
+*.obj
+*.pdb

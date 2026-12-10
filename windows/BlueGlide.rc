@@ -1,0 +1,70 @@
+// Resource IDs correspond to app/ui.c. Build with windows as working directory.
+LANGUAGE 0, 0
+1 ICON "BlueGlide.ico"
+1 24 "BlueGlide.manifest"
+
+// Dark cursors
+101 RCDATA "../Cursors/Arrow.cur"
+102 RCDATA "../Cursors/Help.cur"
+103 RCDATA "../Cursors/AppStarting.ani"
+104 RCDATA "../Cursors/Wait.ani"
+105 RCDATA "../Cursors/Crosshair.cur"
+106 RCDATA "../Cursors/IBeam.cur"
+107 RCDATA "../Cursors/NWPen.cur"
+108 RCDATA "../Cursors/No.cur"
+109 RCDATA "../Cursors/SizeNS.cur"
+110 RCDATA "../Cursors/SizeWE.cur"
+111 RCDATA "../Cursors/SizeNWSE.cur"
+112 RCDATA "../Cursors/SizeNESW.cur"
+113 RCDATA "../Cursors/SizeAll.cur"
+114 RCDATA "../Cursors/UpArrow.cur"
+115 RCDATA "../Cursors/Hand.cur"
+116 RCDATA "../Cursors/Pin.cur"
+117 RCDATA "../Cursors/Person.cur"
+
+// Light cursors
+118 RCDATA "../Light/Arrow.cur"
+119 RCDATA "../Light/Help.cur"
+120 RCDATA "../Light/AppStarting.ani"
+121 RCDATA "../Light/Wait.ani"
+122 RCDATA "../Light/Crosshair.cur"
+123 RCDATA "../Light/IBeam.cur"
+124 RCDATA "../Light/NWPen.cur"
+125 RCDATA "../Light/No.cur"
+126 RCDATA "../Light/SizeNS.cur"
+127 RCDATA "../Light/SizeWE.cur"
+128 RCDATA "../Light/SizeNWSE.cur"
+129 RCDATA "../Light/SizeNESW.cur"
+130 RCDATA "../Light/SizeAll.cur"
+131 RCDATA "../Light/UpArrow.cur"
+132 RCDATA "../Light/Hand.cur"
+133 RCDATA "../Light/Pin.cur"
+134 RCDATA "../Light/Person.cur"
+
+LANGUAGE 0x04, 0x02
+1 VERSIONINFO
+ FILEVERSION 1,3,0,0
+ PRODUCTVERSION 1,3,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "FileDescription", "BlueGlide\0"
+            VALUE "FileVersion", "1.3.0.0\0"
+            VALUE "ProductName", "BlueGlide\0"
+            VALUE "InternalName", "BlueGlide\0"
+            VALUE "OriginalFilename", "BlueGlide.exe\0"
+            VALUE "ProductVersion", "1.3.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
